@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Seller Update — 7672 Apex Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #5B6C8F;
+    --slate-dark: #445070;
+    --sage: #A8B5A2;
+    --sage-light: #c8d4c2;
+    --bg: #f7f6f3;
+    --white: #ffffff;
+    --text: #2a2a2a;
+    --muted: #7a7a7a;
+    --border: #e2e0db;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--slate);
+    color: white;
+    padding: 52px 48px 44px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .report-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    text-align: right;
+  }
+
+  .report-label span {
+    display: block;
+    font-size: 13px;
+    opacity: 1;
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .property-address {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .property-sub {
+    font-size: 13px;
+    opacity: 0.7;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .seller-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    opacity: 0.85;
+    margin-top: 8px;
+  }
+
+  .header-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 28px 0 24px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  .header-meta-item strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  /* PLATFORM SUMMARY BAR */
+  .platform-bar {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 48px;
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    border-left: 1px solid var(--border);
+  }
+
+  .platform-cell {
+    padding: 28px 20px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .platform-icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .platform-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .platform-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--slate);
+    line-height: 1;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .platform-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .platform-sub {
+    font-size: 11px;
+    color: var(--sage);
+    font-weight: 600;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* COMBINED REACH BAR */
+  .combined-bar {
+    background: var(--slate);
+    color: white;
+    padding: 26px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .combined-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .combined-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .combined-number sup {
+    font-size: 18px;
+    vertical-align: top;
+    margin-top: 8px;
+    display: inline-block;
+    opacity: 0.7;
+  }
+
+  .combined-note {
+    font-size: 12px;
+    opacity: 0.65;
+    text-align: right;
+    max-width: 220px;
+    line-height: 1.5;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    padding: 48px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+
+  .stat-card-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .stat-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--slate);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* EMAIL SECTION */
+  .email-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .email-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .email-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .email-card-body {}
+
+  .email-card-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .email-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--slate);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .email-card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* SUMMARY NOTE */
+  .summary-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 6px;
+    padding: 32px 36px;
+  }
+
+  .summary-box p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .summary-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--slate-dark);
+    color: white;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .footer-meta {
+    opacity: 0.6;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-right {
+    text-align: right;
+    opacity: 0.55;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  @media print {
+    body { background: white; }
+    .content { padding: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand">David Tully &middot; Real Brokerage</div>
+    <div class="report-label">Weekly Seller Update<span>May 11, 2026</span></div>
+  </div>
+  <div class="property-address">7672 Apex Place</div>
+  <div class="property-sub">Reno, NV 89506</div>
+  <div class="seller-names">Prepared for Enrique &amp; Rocio</div>
+  <hr class="header-divider">
+  <div class="header-meta">
+    <div class="header-meta-item">
+      <strong>Report Date</strong>
+      May 11, 2026
+    </div>
+    <div class="header-meta-item">
+      <strong>Campaign Status</strong>
+      Active
+    </div>
+    <div class="header-meta-item">
+      <strong>Platforms Active</strong>
+      Facebook &middot; Instagram &middot; TikTok &middot; Zillow &middot; Homes.com &middot; Realtor.com &middot; Redfin &middot; Email
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM SUMMARY BAR -->
+<div class="platform-bar">
+  <div class="platform-grid">
+    <div class="platform-cell">
+      <span class="platform-icon">📘</span>
+      <span class="platform-name">Facebook / Instagram</span>
+      <span class="platform-number">3,004</span>
+      <span class="platform-label">Ad Reach</span>
+      <span class="platform-sub">4 Leads &nbsp;&middot;&nbsp; 4,902 Impressions</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🏡</span>
+      <span class="platform-name">Zillow</span>
+      <span class="platform-number">497</span>
+      <span class="platform-label">Listing Views</span>
+      <span class="platform-sub">20 Saves</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🏠</span>
+      <span class="platform-name">Homes.com</span>
+      <span class="platform-number">2,686</span>
+      <span class="platform-label">Listing Views</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🔍</span>
+      <span class="platform-name">Realtor.com</span>
+      <span class="platform-number">37</span>
+      <span class="platform-label">Listing Views</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🔴</span>
+      <span class="platform-name">Redfin</span>
+      <span class="platform-number">93</span>
+      <span class="platform-label">Listing Views</span>
+      <span class="platform-sub">4 Favorites</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🎵</span>
+      <span class="platform-name">TikTok</span>
+      <span class="platform-number">1,019</span>
+      <span class="platform-label">Organic Views</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">🎬</span>
+      <span class="platform-name">Instagram Reel</span>
+      <span class="platform-number">1,082</span>
+      <span class="platform-label">Organic Views</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">✉️</span>
+      <span class="platform-name">Consumer Email</span>
+      <span class="platform-number">2,000<span style="font-size:18px">+</span></span>
+      <span class="platform-label">Recipients</span>
+    </div>
+    <div class="platform-cell">
+      <span class="platform-icon">📨</span>
+      <span class="platform-name">Agent Email</span>
+      <span class="platform-number">3,000<span style="font-size:18px">+</span></span>
+      <span class="platform-label">Agents Reached</span>
+    </div>
+  </div>
+</div>
+
+<!-- COMBINED REACH BAR -->
+<div class="combined-bar">
+  <div>
+    <div class="combined-label">Combined Marketing Reach</div>
+    <div style="font-size:11px; opacity:0.55; margin-top:4px;">Paid ads + portals + email</div>
+  </div>
+  <div class="combined-number">13,418<sup>+</sup></div>
+  <div class="combined-note">Total touchpoints across paid ads, organic video, 4 listing portals, and 2 email campaigns</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- AD PERFORMANCE -->
+  <div class="section">
+    <div class="section-label">Paid Advertising Performance</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card-label">Reach</div>
+        <div class="stat-card-value">3,004</div>
+        <div class="stat-card-sub">Unique people reached on Facebook &amp; Instagram</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Impressions</div>
+        <div class="stat-card-value">4,902</div>
+        <div class="stat-card-sub">Total times your ad was displayed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Avg. Frequency</div>
+        <div class="stat-card-value">1.63</div>
+        <div class="stat-card-sub">Times each person saw the ad on average</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Leads Generated</div>
+        <div class="stat-card-value">4</div>
+        <div class="stat-card-sub">Direct inquiries from paid campaigns</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Cost Per Lead</div>
+        <div class="stat-card-value">$32.63</div>
+        <div class="stat-card-sub">Efficient for residential real estate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Campaign Period</div>
+        <div class="stat-card-value" style="font-size:22px;">May 1–11</div>
+        <div class="stat-card-sub">11 days active &nbsp;&middot;&nbsp; $131.18 invested</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIC VIDEO -->
+  <div class="section">
+    <div class="section-label">Organic Video Marketing</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card-label">TikTok</div>
+        <div class="stat-card-value">1,019</div>
+        <div class="stat-card-sub">Organic views on your listing video</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Instagram Reel</div>
+        <div class="stat-card-value">1,082</div>
+        <div class="stat-card-sub">Organic views on your listing reel</div>
+      </div>
+      <div class="stat-card" style="background:var(--bg); border-style:dashed;">
+        <div class="stat-card-label">Combined Video Views</div>
+        <div class="stat-card-value">2,101</div>
+        <div class="stat-card-sub">Free exposure — no ad spend required</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTAL PERFORMANCE -->
+  <div class="section">
+    <div class="section-label">Listing Portal Performance</div>
+    <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="stat-card">
+        <div class="stat-card-label">Zillow</div>
+        <div class="stat-card-value">497</div>
+        <div class="stat-card-sub">Views &nbsp;&middot;&nbsp; <strong style="color:var(--sage)">20 saves</strong></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Homes.com</div>
+        <div class="stat-card-value">2,686</div>
+        <div class="stat-card-sub">Listing views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Realtor.com</div>
+        <div class="stat-card-value">37</div>
+        <div class="stat-card-sub">Listing views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Redfin</div>
+        <div class="stat-card-value">93</div>
+        <div class="stat-card-sub">Views &nbsp;&middot;&nbsp; <strong style="color:var(--sage)">4 favorites</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAMPAIGNS -->
+  <div class="section">
+    <div class="section-label">Email Marketing</div>
+    <div class="email-grid">
+      <div class="email-card">
+        <div class="email-icon">✉️</div>
+        <div class="email-card-body">
+          <div class="email-card-label">Consumer Newsletter</div>
+          <div class="email-card-value">2,000+ Recipients</div>
+          <div class="email-card-desc">Your home was featured in a dedicated email blast to an active buyer audience in the Northern Nevada market.</div>
+        </div>
+      </div>
+      <div class="email-card">
+        <div class="email-icon">📨</div>
+        <div class="email-card-body">
+          <div class="email-card-label">Agent Network Blast</div>
+          <div class="email-card-value">3,000+ Agents</div>
+          <div class="email-card-desc">A separate campaign was sent directly to over 3,000 licensed real estate agents across Northern Nevada, putting your home in front of buyers they are currently working with.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY NOTE -->
+  <div class="section">
+    <div class="section-label">This Week's Summary</div>
+    <div class="summary-box">
+      <p>Your home reached over 13,000 people across nine marketing channels between May 1 and May 11. Homes.com led portal traffic at 2,686 views, followed by Zillow at 497 views with 20 saves. Redfin added 93 views and 4 favorites. Saves and favorites signal serious buyer intent — those are people actively tracking your home against other properties they are considering.</p>
+      <p>On top of the paid ads and portals, your listing video generated 1,019 organic views on TikTok and 1,082 organic views on Instagram Reels — a combined 2,101 views of your home with no additional ad spend. Organic video is free exposure that reaches buyers who are browsing social media outside of the traditional portal search, and those numbers are strong for a single listing video.</p>
+      <p>The paid Facebook and Instagram campaigns reached 3,004 unique people and generated 4 direct leads at $32.63 per lead across 11 days and $131.18 in total spend. Two ad sets are running simultaneously: the Awareness campaign is driving the bulk of reach and all four leads so far, while the Carousel retargeting ad set just launched and is building its audience with a separate creative format. As the retargeting pool grows, that second ad set will start following up with people who have already seen the listing.</p>
+      <p>Your home was also featured in two email campaigns — one to a consumer audience of 2,000 or more potential buyers, and a second sent directly to over 3,000 licensed agents across Northern Nevada. Getting in front of that agent community matters: many active buyers are already working with a buyer's agent before they ever open a portal search.</p>
+      <p>The marketing is producing consistent, multi-channel visibility with real lead activity behind it. If you have questions about the numbers or what comes next, do not hesitate to reach out.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <div class="footer-name">David Tully</div>
+    <div class="footer-meta">Real Brokerage &nbsp;&middot;&nbsp; License #S.173673 &nbsp;&middot;&nbsp; Reno / Sparks, NV</div>
+  </div>
+  <div class="footer-right">
+    Weekly Seller Update<br>
+    7672 Apex Place, Reno NV 89506<br>
+    May 11, 2026
+  </div>
+</div>
+
+</body>
+</html>
